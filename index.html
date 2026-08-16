@@ -52,7 +52,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Carga no bloqueante de Google Fonts: el navegador sigue construyendo la
+     página mientras el CSS de la fuente llega; en cuanto termina, el
+     onload cambia el rel a "stylesheet" y la aplica. El <noscript> cubre el
+     caso, poco común, de JavaScript desactivado. Esto no toca ningún script
+     de tracking ni de botones: solo cambia CÓMO se pide la tipografía. -->
+<link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 /* ============================================================
    Atlas Visual de Patologías Constructivas — Landing Page
@@ -623,6 +631,7 @@ body.upgrade-open { overflow: hidden; }
 .upgrade-modal__decline {
   appearance: none; border: 1.5px solid rgba(14,51,88,.18); background: var(--cream);
   color: var(--muted); font-family: var(--font-display); font-weight: 600;
+  font-size: 14px;
   border-radius: var(--pill); padding: 14px 18px; cursor: pointer;
 }
 .upgrade-modal__decline:hover { color: var(--navy); border-color: rgba(14,51,88,.32); }
@@ -639,7 +648,7 @@ body.upgrade-open { overflow: hidden; }
   .upgrade-modal__top { align-items: flex-start; flex-direction: column; padding-right: 34px; }
   .upgrade-modal__grid { grid-template-columns: 1fr; }
   .upgrade-modal__price { padding: 20px 16px; }
-  .upgrade-modal__price .now { font-size: clamp(48px, 18vw, 68px); }
+  .upgrade-modal__price .now { font-size: clamp(36px, 11vw, 54px); white-space: nowrap; }
   .upgrade-modal__decline { border-radius: var(--r-sm); }
 }
 
@@ -833,7 +842,7 @@ body.upgrade-open { overflow: hidden; }
       <img src="assets/principal-1120.webp"
            srcset="assets/principal-700.webp 700w, assets/principal-1120.webp 1120w"
            sizes="(max-width: 620px) 340px, 560px"
-           width="1120" height="1045"
+           width="1120" height="1044"
            alt="Atlas Visual de Patologías Constructivas: portada y fichas técnicas ilustradas"
            loading="eager" fetchpriority="high" decoding="async">
     </div>
@@ -871,6 +880,36 @@ body.upgrade-open { overflow: hidden; }
         <article class="gal-card"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
         <article class="gal-card"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
         <article class="gal-card"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="Ficha técnica ilustrada del Atlas Visual de Patologías Constructivas" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-04.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
+        <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-05.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
         <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-01.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
         <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-02.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
         <article class="gal-card" aria-hidden="true"><div class="ph"><img src="assets/previa-03.webp" width="660" height="933" alt="" loading="lazy" decoding="async"></div></article>
@@ -948,6 +987,36 @@ body.upgrade-open { overflow: hidden; }
         <div class="photo-card"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
         <div class="photo-card"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
         <div class="photo-card"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="Atlas Visual de Patologías Constructivas en uso durante una visita técnica" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-04.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-05.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
         <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-01.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
         <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-02.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
         <div class="photo-card" aria-hidden="true"><div class="ph"><img src="assets/uso-03.webp" width="600" height="803" alt="" loading="lazy" decoding="async"></div></div>
@@ -1120,9 +1189,11 @@ body.upgrade-open { overflow: hidden; }
         <p class="price-now">US$ 9.90</p>
         <p class="price-inst">Pago único</p>
         <span class="save-chip">Ahorras US$ 15.00</span>
-        <!-- CHECKOUT_BASICO — este botón abre el modal de upgrade; el href es la salida
-             de seguridad si el JavaScript no llega a ejecutarse. -->
-        <a href="https://pay.hotmart.com/Y107179794S?checkoutMode=10" class="btn btn--ghost btn--block" data-checkout="CHECKOUT_BASICO" data-value="9.90" data-upgrade-trigger>QUIERO SOLO EL BÁSICO</a>
+        <!-- Este botón SOLO abre el modal de upgrade: es un <button>, no un enlace,
+             para que ningún script de tracking externo lo confunda con un checkout
+             real y fuerce una navegación. El único destino real del Plan Básico es
+             el enlace "No, prefiero quedarme..." dentro del modal. -->
+        <button type="button" class="btn btn--ghost btn--block" data-upgrade-trigger>QUIERO SOLO EL BÁSICO</button>
         <div class="social-arrow" data-reveal="">
           <span class="pill"><b>92%</b><span class="copy">de las personas aprovecha la oferta completa</span></span>
           <svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -1536,7 +1607,10 @@ body.upgrade-open { overflow: hidden; }
   /* ---------- 6. Botones de checkout ----------
      La URL de Hotmart va directamente en el href para que UTMify pueda
      añadirle los parámetros de la campaña antes del clic. Aquí solo se
-     dispara el evento InitiateCheckout de Meta; la navegación es nativa. */
+     dispara el evento InitiateCheckout de Meta; la navegación es nativa.
+     El botón "QUIERO SOLO EL BÁSICO" NO tiene data-checkout ni href: es un
+     <button> que solo abre el modal (ver sección 7), así que no pasa por
+     aquí ni por UTMify. */
   document.querySelectorAll('[data-checkout]').forEach(function (enlace) {
     enlace.addEventListener('click', function (evento) {
       var destino = enlace.getAttribute('href');
@@ -1546,10 +1620,6 @@ body.upgrade-open { overflow: hidden; }
         evento.preventDefault();
         return;
       }
-
-      /* El botón del plan básico abre el modal en lugar de ir al pago:
-         el evento se dispara desde el enlace de rechazo, que sí navega. */
-      if (enlace.hasAttribute('data-upgrade-trigger')) return;
 
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'InitiateCheckout', {
