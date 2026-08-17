@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1218">
+  <meta name="robots" content="noindex, nofollow">
+  <title>¡Gracias! | Visión de Obra</title>
+  <meta name="description" content="Gracias por tu compra. Revisa tu correo para acceder a tu material.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1218;
+      --text: #f4f2eb;
+      --muted: #aab5bd;
+      --orange: #d99652;
+      --green-bright: #27ae72;
+      --shadow: 0 30px 80px rgba(0, 0, 0, .36);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      min-width: 320px;
+      background: var(--background);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      background:
+        linear-gradient(90deg, transparent 0, transparent calc(50% - 1px), rgba(217, 150, 82, .045) 50%, transparent calc(50% + 1px)),
+        radial-gradient(circle at 50% 30%, rgba(24, 52, 83, .2), transparent 33rem),
+        var(--background);
+      color: var(--text);
+      font-family: Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: min(100% - 32px, 480px);
+      margin-inline: auto;
+      padding: 64px 0 56px;
+      text-align: center;
+    }
+
+    .check {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px -10px rgba(39, 174, 114, .45);
+    }
+
+    .heading {
+      position: relative;
+      margin-bottom: 22px;
+      padding: 21px 4px 0;
+    }
+
+    .heading::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 72px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange) 0 41%, transparent 41% 49%, var(--green-bright) 49% 100%);
+      transform: translateX(-50%);
+    }
+
+    h1 {
+      max-width: 440px;
+      margin: 0 auto;
+      font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(1.9rem, 8vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      max-width: 380px;
+      margin: 15px auto 0;
+      color: #d5dadc;
+      font-size: 1rem;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+
+    .note {
+      max-width: 400px;
+      margin: 30px auto 0;
+      padding: 20px 20px;
+      border-top: 1px solid rgba(63, 124, 103, .42);
+      border-bottom: 1px solid rgba(217, 150, 82, .2);
+      background: rgba(17, 28, 37, .74);
+      color: #d8dddf;
+      font-size: .92rem;
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+
+    .note strong { color: #f1b578; font-weight: 800; }
+
+    footer {
+      width: min(100% - 40px, 480px);
+      margin: 0 auto;
+      padding: 0 0 calc(28px + env(safe-area-inset-bottom));
+      color: #69767d;
+      font-size: .67rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    footer p { margin: 0; }
+    footer p + p { margin-top: 6px; }
+
+    @media (min-width: 520px) {
+      main { padding-top: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="check" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <section class="heading" aria-labelledby="page-title">
+      <h1 id="page-title">¡Gracias por tu compra!</h1>
+      <p class="subtitle">Ya estás dentro. Tu material está siendo preparado y llegará muy pronto a tu correo.</p>
+    </section>
+
+    <p class="note"><strong>Revisa tu bandeja de entrada</strong> (y la carpeta de spam, por si acaso) en los próximos minutos. Ahí encontrarás el acceso a tu contenido.</p>
+  </main>
+
+  <footer>
+    <p>© 2026 Visión de Obra. Todos los derechos reservados.</p>
+    <p>Este sitio no está afiliado a Facebook, Instagram ni Google.</p>
+  </footer>
+</body>
+</html>
