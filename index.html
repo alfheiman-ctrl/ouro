@@ -826,6 +826,89 @@ body.upgrade-open { overflow: hidden; }
 
 /* El botón de rechazo del modal ahora es un enlace: se conserva su aspecto original. */
 .upgrade-modal__decline { display: block; text-align: center; text-decoration: none; }
+
+/* ============================================================
+   AJUSTE CELULAR (dic/2026) — solo pantallas de hasta 620px.
+   Títulos, íconos, tarjetas y espacios más compactos para que
+   quepa más contenido por pantalla. El texto corrido queda en 16px
+   (mínimo cómodo de lectura). La computadora no cambia.
+   Para deshacer: borrar este bloque entero.
+   ============================================================ */
+@media (max-width: 620px) {
+  body { font-size: 16px; line-height: 1.55; }
+
+  /* Secciones y títulos */
+  .sec { padding: 40px 0; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head h2 { font-size: 23px; line-height: 1.15; }
+  .sec-head p { font-size: 16px; margin-top: 10px; }
+
+  /* Hero */
+  .hero { padding: 26px 0 36px; }
+  .hero h1 { font-size: 27px; margin: 14px auto 18px; }
+  .hero .lead { font-size: 16px; margin-bottom: 20px; }
+  .bullets li { font-size: 15.5px; gap: 10px; }
+  .hero-art { margin-bottom: 22px; }
+
+  /* Íconos de check */
+  .check { width: 22px; height: 22px; }
+  .check svg { width: 12px; height: 12px; }
+
+  /* Tarjetas de "qué incluye" */
+  .feat-grid { gap: 14px; }
+  .feat-card { padding: 20px 18px; }
+  .feat-ico { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 10px; }
+  .feat-ico svg { width: 23px; height: 23px; }
+  .feat-card h3 { font-size: 17.5px; margin-bottom: 6px; }
+  .feat-card p { font-size: 15px; }
+  .feat-close { margin-top: 26px; }
+  .feat-close .big { font-size: 20px; margin-bottom: 18px; }
+
+  /* Bloque de beneficios / urgencia */
+  .benefit-block h2, .urgency h2 { font-size: 22px; }
+  .benefit-block .blist { margin: 22px auto 26px; gap: 10px; }
+  .benefit-block .blist li { font-size: 15.5px; padding: 12px 14px; gap: 10px; }
+  .urgency { padding: 42px 0; }
+  .urgency p { font-size: 16px; margin-bottom: 22px; }
+
+  /* Para quién es */
+  .whom-grid { gap: 14px; }
+  .whom-card { padding: 20px 18px; }
+  .whom-card .check { width: 28px; height: 28px; margin-bottom: 10px; }
+  .whom-card .check svg { width: 15px; height: 15px; }
+  .whom-card h3 { font-size: 17px; }
+  .whom-card p { font-size: 15px; }
+
+  /* Qué recibes / bonos */
+  .receive-card .sub { font-size: 18px; }
+  .receive-card .txt { margin-bottom: 20px; }
+  .recv-list li { font-size: 15.5px; }
+  .bonus-tease .t2 { font-size: 28px; }
+  .bonus-tease .t3 { font-size: 16px; }
+  .bonus-card h3 { font-size: 18px; }
+
+  /* Planes (el precio grande no se toca) */
+  .plan { padding: 28px 20px; }
+  .plan h3 { font-size: 20px; }
+  .plan--feature .mini-urg { font-size: 11px; padding: 5px 12px; }
+  .plans-close p { font-size: 18px; }
+  .plans-close p + p { font-size: 16px; }
+
+  /* Testimonios, garantía, pasos, FAQ */
+  .testi-quote { font-size: 17px; }
+  .guarantee h2 { font-size: 22px; }
+  .guarantee .emph { font-size: 17px; }
+  .steps-grid { gap: 14px; }
+  .step-card { padding: 20px 18px; }
+  .step-num { width: 42px; height: 42px; border-radius: 13px; font-size: 20px; margin-bottom: 12px; }
+  .step-card h3 { font-size: 17px; }
+  .faq-q { font-size: 16px; padding: 16px 18px; }
+  .faq-a p { font-size: 15.5px; padding: 0 18px 18px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 25px; }
+}
+/* ============ FIN · AJUSTE CELULAR ============ */
 </style>
 </head>
 <body>
@@ -1202,7 +1285,7 @@ body.upgrade-open { overflow: hidden; }
 
       <!-- Completo (destacado) -->
       <article class="plan plan--feature">
-        <span class="mini-urg">⚡ MÁS VENDIDO</span>
+        <span class="mini-urg">COMPRA ÚNICA • SIN MENSUALIDAD</span>
         <h3>PLAN COMPLETO</h3>
         <div class="plan-flag3x">⚡ 3x más contenidos</div>
         <div class="art">
@@ -1668,6 +1751,157 @@ body.upgrade-open { overflow: hidden; }
   })();
 })();
 </script>
+
+<!-- ============================================================
+     PRECIO EN LA MONEDA DEL VISITANTE
+     Detecta el país por IP, busca el tipo de cambio del día y muestra
+     los precios en la moneda local con la bandera. Si algo falla, la
+     página queda en dólares como siempre. No toca los enlaces de pago
+     ni el tracking: solo cambia el texto visible de los precios.
+     Prueba: agrega ?pais=MX (o CO, PE, CL, ES…) al final de la URL.
+     ============================================================ -->
+<style>
+  .pl-preco{white-space:nowrap}
+  .price-now .pl-preco,.upgrade-modal__price .now .pl-preco{font-size:.82em}
+  .pl-flag{display:inline-block!important;max-width:none!important;height:.62em!important;width:auto!important;margin-right:.2em;vertical-align:.08em;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .pl-cod{font-size:.38em;font-weight:700;margin-left:.18em;letter-spacing:.02em}
+</style>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- AJUSTES ---------- */
+  // Hotmart cobra un poco más que el cambio de Google (su propio cambio + spread).
+  // Brasil: US$ 9.90 = R$ 56,89 en Google y R$ 62,63 en el checkout => ~1,10.
+  // Usamos 1,11 para que la página quede igual o apenas ARRIBA del checkout, nunca abajo.
+  var FACTOR = 1.11;
+
+  // Se convierte TODO valor escrito como "US$ 0.00" en la página (precios, bonos, ahorro).
+
+  // Países que quedan en dólar: ya usan dólar o su cambio es inestable.
+  var EN_DOLAR = ['US','EC','SV','PA','PR','AR','VE','CU'];
+
+  // Si confirmas en el checkout el valor exacto de un país, ponlo aquí y se usa tal cual.
+  // Ej.: MX: {'9.90': 219, '17.90': 399}
+  var PRECIO_FIJO = {};
+
+  var MONEDA = {MX:'MXN',CO:'COP',CL:'CLP',PE:'PEN',BO:'BOB',PY:'PYG',UY:'UYU',CR:'CRC',
+    GT:'GTQ',HN:'HNL',NI:'NIO',DO:'DOP',ES:'EUR',BR:'BRL',PT:'EUR',IT:'EUR',FR:'EUR',
+    DE:'EUR',GB:'GBP',CA:'CAD'};
+  /* ----------------------------- */
+
+  var SIN_CENTAVOS = ['COP','CLP','PYG','CRC','UYU'];
+  var GRANDE = '.price-now, .upgrade-modal__price .now';
+
+  function json(url) {
+    return Promise.race([
+      fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+      new Promise(function (_, no) { setTimeout(no, 2500); })
+    ]);
+  }
+
+  function cache(clave, horas, buscar) {
+    try {
+      var c = JSON.parse(localStorage.getItem(clave) || 'null');
+      if (c && Date.now() - c.t < horas * 3600e3) return Promise.resolve(c.v);
+    } catch (e) {}
+    return buscar().then(function (v) {
+      try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+      return v;
+    });
+  }
+
+  function pais() {
+    var prueba = new URLSearchParams(location.search).get('pais');
+    if (prueba) return Promise.resolve(prueba.toUpperCase());
+    return cache('pl_pais', 24, function () {
+      return json('https://get.geojs.io/v1/ip/country.json').then(function (j) { return j.country; })
+        .catch(function () { return json('https://ipapi.co/json/').then(function (j) { return j.country_code; }); });
+    }).catch(function () {
+      var r = (navigator.language || '').split('-')[1];
+      return r ? r.toUpperCase() : null;
+    });
+  }
+
+  function cambios() {
+    return cache('pl_cambio', 6, function () {
+      return json('https://open.er-api.com/v6/latest/USD').then(function (j) { return j.rates; });
+    });
+  }
+
+  // Redondea hacia ARRIBA con cara de precio: 62,63 -> 62,69 · 38.585 -> 38.600
+  function formato(valor, moneda, cc) {
+    var entero = SIN_CENTAVOS.indexOf(moneda) >= 0 || valor >= 1000;
+    var v;
+    if (entero) {
+      var paso = valor >= 10000 ? 100 : (valor >= 1000 ? 10 : 1);
+      v = Math.ceil(valor / paso) * paso;
+    } else {
+      v = Math.ceil(valor * 10) / 10 - 0.01;
+      if (v < valor) v += 0.10;
+    }
+    var txt;
+    try {
+      txt = new Intl.NumberFormat((cc === 'BR' ? 'pt-' : 'es-') + cc, {
+        style: 'currency', currency: moneda, currencyDisplay: 'narrowSymbol',
+        minimumFractionDigits: entero ? 0 : 2, maximumFractionDigits: entero ? 0 : 2
+      }).format(v);
+    } catch (e) { txt = moneda + ' ' + v.toFixed(entero ? 0 : 2); }
+    // "$" solo se confunde con dólar: en ese caso se agrega el código (MXN, COP…)
+    return { txt: txt, cod: /(^|[^A-Za-z])\$/.test(txt) ? moneda : '' };
+  }
+
+  function aplicar(cc, tasa, moneda) {
+    var re = /US\$\s?(\d+[.,]\d{2})/g;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, nodos = [];
+    while ((n = w.nextNode())) {
+      if (/US\$\s?\d/.test(n.nodeValue) && !n.parentNode.closest('script,style,.pl-preco')) nodos.push(n);
+    }
+    nodos.forEach(function (nodo) {
+      var t = nodo.nodeValue, frag = document.createDocumentFragment(), ult = 0, m, cambio = false;
+      var grande = !!nodo.parentNode.closest(GRANDE);
+      re.lastIndex = 0;
+      while ((m = re.exec(t))) {
+        var usd = m[1].replace(',', '.');
+        var fijo = PRECIO_FIJO[cc] && PRECIO_FIJO[cc][usd];
+        var p = formato(fijo != null ? fijo : parseFloat(usd) * tasa * FACTOR, moneda, cc);
+        frag.appendChild(document.createTextNode(t.slice(ult, m.index)));
+        var s = document.createElement('span');
+        s.className = 'pl-preco';
+        if (grande) {
+          var img = document.createElement('img');
+          img.className = 'pl-flag'; img.alt = ''; img.width = 40; img.height = 30;
+          img.src = 'https://flagcdn.com/w40/' + cc.toLowerCase() + '.png';
+          s.appendChild(img);
+          s.appendChild(document.createTextNode(p.txt));
+          if (p.cod) { var c = document.createElement('span'); c.className = 'pl-cod'; c.textContent = p.cod; s.appendChild(c); }
+        } else {
+          s.textContent = p.txt + (p.cod ? ' ' + p.cod : '');
+        }
+        frag.appendChild(s);
+        ult = m.index + m[0].length; cambio = true;
+      }
+      if (cambio) {
+        frag.appendChild(document.createTextNode(t.slice(ult)));
+        var envoltura = document.createElement('span'); // un solo elemento: respeta los espacios aunque el padre sea flex
+        envoltura.appendChild(frag);
+        nodo.parentNode.replaceChild(envoltura, nodo);
+      }
+    });
+  }
+
+  function correr() {
+    pais().then(function (cc) {
+      if (!cc || EN_DOLAR.indexOf(cc) >= 0 || !MONEDA[cc]) return;
+      var moneda = MONEDA[cc];
+      return cambios().then(function (r) { if (r && r[moneda]) aplicar(cc, r[moneda], moneda); });
+    }).catch(function () { /* cualquier error: la página queda en dólares */ });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', correr); else correr();
+})();
+</script>
+<!-- ============ FIN · PRECIO EN LA MONEDA DEL VISITANTE ============ -->
 
 </body>
 </html>
