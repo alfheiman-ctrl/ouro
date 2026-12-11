@@ -1829,17 +1829,26 @@ body.upgrade-open { overflow: hidden; }
     });
   }
 
-  // Redondea hacia ARRIBA con cara de precio: 62,63 -> 62,69 · 38.585 -> 38.600
-  function formato(valor, moneda, cc) {
-    var entero = SIN_CENTAVOS.indexOf(moneda) >= 0 || valor >= 1000;
-    var v;
-    if (entero) {
-      var paso = valor >= 10000 ? 100 : (valor >= 1000 ? 10 : 1);
-      v = Math.ceil(valor / paso) * paso;
-    } else {
-      v = Math.ceil(valor * 10) / 10 - 0.01;
-      if (v < valor) v += 0.10;
+  // Redondea hacia ARRIBA a un precio "redondo" de vitrina:
+  // 62,79 -> 62,90 · 1.229,40 -> 1.229,90 · 38.585 COP -> 38.900
+  function redondear(valor, moneda) {
+    var entero = SIN_CENTAVOS.indexOf(moneda) >= 0;
+    if (!entero) {
+      var v = Math.floor(valor) + 0.90;
+      return v + 1e-9 < valor ? v + 1 : v;
     }
+    if (valor >= 10000) return Math.ceil((valor - 900) / 1000) * 1000 + 900;
+    if (valor >= 1000)  return Math.ceil((valor - 90) / 100) * 100 + 90;
+    if (valor >= 100)   return Math.ceil((valor - 9) / 10) * 10 + 9;
+    return Math.ceil(valor);
+  }
+
+  // Valores que son la diferencia entre dos precios ("Ahorras", "Solo X más"):
+  // se calculan con los precios ya redondeados para que la cuenta cierre.
+  var DIFERENCIAS = { '15.00': ['24.90', '9.90'], '37.70': ['55.60', '17.90'], '4.00': ['13.90', '9.90'] };
+
+  function formato(v, moneda, cc) {
+    var entero = SIN_CENTAVOS.indexOf(moneda) >= 0;
     var txt;
     try {
       txt = new Intl.NumberFormat((cc === 'BR' ? 'pt-' : 'es-') + cc, {
@@ -1863,8 +1872,12 @@ body.upgrade-open { overflow: hidden; }
       re.lastIndex = 0;
       while ((m = re.exec(t))) {
         var usd = m[1].replace(',', '.');
-        var fijo = PRECIO_FIJO[cc] && PRECIO_FIJO[cc][usd];
-        var p = formato(fijo != null ? fijo : parseFloat(usd) * tasa * FACTOR, moneda, cc);
+        var local = function (u) {
+          var fijo = PRECIO_FIJO[cc] && PRECIO_FIJO[cc][u];
+          return fijo != null ? fijo : redondear(parseFloat(u) * tasa * FACTOR, moneda);
+        };
+        var valor = DIFERENCIAS[usd] ? local(DIFERENCIAS[usd][0]) - local(DIFERENCIAS[usd][1]) : local(usd);
+        var p = formato(Math.round(valor * 100) / 100, moneda, cc);
         frag.appendChild(document.createTextNode(t.slice(ult, m.index)));
         var s = document.createElement('span');
         s.className = 'pl-preco';
