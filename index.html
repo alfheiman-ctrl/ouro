@@ -1689,8 +1689,10 @@ body.upgrade-open { overflow: hidden; }
 
   /* ---------- 6. Botones de checkout ----------
      La URL de Hotmart va directamente en el href para que UTMify pueda
-     añadirle los parámetros de la campaña antes del clic. Aquí solo se
-     dispara el evento InitiateCheckout de Meta; la navegación es nativa.
+     añadirle los parámetros de la campaña antes del clic. El evento
+     InitiateCheckout lo dispara SOLO el píxel de UTMify (regla "Contém URL"
+     pay.hotmart.com). No llamar fbq('track','InitiateCheckout') aquí: duplica
+     el evento (corregido el 15/12/2026). La navegación es nativa.
      El botón "QUIERO SOLO EL BÁSICO" NO tiene data-checkout ni href: es un
      <button> que solo abre el modal (ver sección 7), así que no pasa por
      aquí ni por UTMify. */
@@ -1704,13 +1706,6 @@ body.upgrade-open { overflow: hidden; }
         return;
       }
 
-      if (typeof window.fbq === 'function') {
-        window.fbq('track', 'InitiateCheckout', {
-          content_name: enlace.getAttribute('data-checkout'),
-          currency: 'USD',
-          value: Number(enlace.getAttribute('data-value') || 0)
-        });
-      }
     });
   });
 
